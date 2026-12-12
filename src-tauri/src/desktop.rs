@@ -846,8 +846,19 @@ const MODE_TASK: u8 = 1;
 const MODE_NOTE: u8 = 2;
 const MODE_DAILY: u8 = 3;
 
+/// What a command-line argument asks Quick Add to open: a task, a new note, or
+/// the note of the day. Any other argument is ignored.
+pub(crate) fn mode_from_args<S: AsRef<str>>(args: &[S]) -> Option<u8> {
+    args.iter().find_map(|arg| match arg.as_ref() {
+        "--quick-add" => Some(MODE_TASK),
+        "--note" => Some(MODE_NOTE),
+        "--daily" => Some(MODE_DAILY),
+        _ => None,
+    })
+}
+
 /// Opens Quick Add for what the shortcut that was pressed stands for.
-fn show_capture_for(app: &AppHandle, mode: u8) {
+pub(crate) fn show_capture_for(app: &AppHandle, mode: u8) {
     app.state::<DesktopState>()
         .requested_mode
         .store(mode, Ordering::Release);
@@ -1539,6 +1550,19 @@ mod capture_window_tests {
         // An unreadable value falls back.
         let junk = settle_shortcuts([Some("nonsense".into()), None, None, None]);
         assert_eq!(junk[0], default_capture_shortcut_text());
+    }
+
+    #[test]
+    fn reads_what_the_command_line_asks_for() {
+        use super::{mode_from_args, MODE_DAILY, MODE_NOTE, MODE_TASK};
+        assert_eq!(mode_from_args(&["buddy", "--quick-add"]), Some(MODE_TASK));
+        assert_eq!(mode_from_args(&["buddy", "--note"]), Some(MODE_NOTE));
+        assert_eq!(
+            mode_from_args(&["buddy", "--daily", "--note"]),
+            Some(MODE_DAILY)
+        );
+        assert_eq!(mode_from_args(&["buddy"]), None);
+        assert_eq!(mode_from_args(&["buddy", "--other", "note"]), None);
     }
 
     #[test]
