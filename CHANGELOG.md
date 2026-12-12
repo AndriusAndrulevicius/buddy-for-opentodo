@@ -4,6 +4,10 @@ This changelog records user-visible changes. Releases follow [Semantic Versionin
 
 ## [Unreleased]
 
+### Added
+
+- **A command for Quick Add.** `buddy --quick-add`, `--note`, and `--daily` open Quick Add on a task, a new note, or the note of the day, in the running copy or by starting it. On a Wayland desktop, which grants no global shortcuts, bind a key to one of them in your compositor. ([#224](https://github.com/giba0/buddy-for-opentodo/issues/224))
+
 ### Fixed
 
 - **Shortcuts that are not in force are said in Settings.** When the system does not accept a global shortcut, Settings says so next to it, and on a Wayland desktop, which grants no global shortcuts, it points to the command that opens Quick Add. ([#225](https://github.com/giba0/buddy-for-opentodo/issues/225))
