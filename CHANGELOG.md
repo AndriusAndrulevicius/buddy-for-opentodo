@@ -4,6 +4,10 @@ This changelog records user-visible changes. Releases follow [Semantic Versionin
 
 ## [Unreleased]
 
+### Added
+
+- **A command for Quick Add.** `buddy --quick-add`, `--note`, and `--daily` open Quick Add on a task, a new note, or the note of the day, in the running copy or by starting it. On a Wayland desktop, which grants no global shortcuts, bind a key to one of them in your compositor. ([#224](https://github.com/giba0/buddy-for-opentodo/issues/224))
+
 ## [0.10.1] - 2026-12-11
 
 Fixes found after 0.10.0, one of them reported on Reddit.
