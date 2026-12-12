@@ -474,8 +474,9 @@ pub(crate) fn percent_decode(value: &str) -> Result<String, String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 /// The app was started while it was already running.
 #[cfg(any(windows, target_os = "linux"))]
-fn opened_again(app: &tauri::AppHandle) {
+fn opened_again(app: &tauri::AppHandle, args: &[String]) {
     let app = app.clone();
+    let mode = desktop::mode_from_args(args);
     // Off the plugin's handler: creating a window there can deadlock on Windows.
     tauri::async_runtime::spawn(async move {
         let connected = app
@@ -485,6 +486,9 @@ fn opened_again(app: &tauri::AppHandle) {
             .is_ok_and(|account| account.is_some());
         if !connected {
             desktop::show_page(&app, desktop::Page::Account);
+        } else if let Some(mode) = mode {
+            // A key bound to `buddy --quick-add` in a compositor that grants no global shortcuts.
+            desktop::show_capture_for(&app, mode);
         } else if planner_window::preferred(&app) {
             desktop::show_page(&app, desktop::Page::Planner);
         }
@@ -497,8 +501,8 @@ pub fn run() {
     // First, so that a second copy leaves before it sets anything up. macOS
     // already keeps one copy and reports the click as a reopen.
     #[cfg(any(windows, target_os = "linux"))]
-    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _, _| {
-        opened_again(app);
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, _| {
+        opened_again(app, &args);
     }));
 
     let builder = builder
@@ -578,8 +582,11 @@ pub fn run() {
                 // Everything is new to them; there is nothing to announce.
                 whats_new::mark_seen(app.handle());
             }
+            let asked = desktop::mode_from_args(&std::env::args().collect::<Vec<_>>());
             if !has_saved_account {
                 desktop::show_page(app.handle(), desktop::Page::Account);
+            } else if let Some(mode) = asked {
+                desktop::show_capture_for(app.handle(), mode);
             } else if planner_window::preferred(app.handle()) {
                 // Whoever chose a window expects it when the app is opened.
                 desktop::show_page(app.handle(), desktop::Page::Planner);
@@ -725,6 +732,7 @@ pub fn run() {
             desktop::get_show_main_shortcut,
             desktop::set_show_main_shortcut,
             desktop::get_note_shortcut,
+            desktop::shortcut_availability,
             desktop::get_daily_shortcut,
             desktop::return_to_planner_window,
             desktop::set_daily_shortcut,

@@ -6,6 +6,7 @@
 
 - **⌘⇧Space** on macOS, **Ctrl+Shift+Space** on Windows and Linux (you can change it).
 - Or **Quick Add** in the tray menu.
+- On a Linux desktop that grants no global shortcuts (Wayland), a command: `buddy --quick-add`. See [Linux](getting-started.md#linux).
 - **Esc** closes it. Clicking elsewhere closes it too, unless it is pinned.
 
 ## Write a task

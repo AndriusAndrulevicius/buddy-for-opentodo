@@ -61,6 +61,11 @@ export function DesktopPreferences({ onChangeAccount, onSignedOut }: { onChangeA
   const modifierHint = navigator.platform.includes("Mac") ? "Command, Control, or Option" : "Control or Alt";
   const [shortcuts, setShortcuts] = useState<ShortcutMap>({ "quick-add": "Loading…", "new-note": "Loading…", "daily-note": "Loading…", "show-main": "Loading…" });
   const [account, setAccount] = useState<AccountStatus | null>(null);
+  /** Which shortcuts the system accepted; null until known. */
+  const [availability, setAvailability] = useState<{ wayland: boolean; inactive: ShortcutTarget[] } | null>(null);
+  const readAvailability = () => {
+    invoke<{ wayland: boolean; inactive: ShortcutTarget[] }>("shortcut_availability").then(setAvailability).catch(() => undefined);
+  };
   const [recording, setRecording] = useState<ShortcutTarget | null>(null);
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
@@ -104,6 +109,7 @@ export function DesktopPreferences({ onChangeAccount, onSignedOut }: { onChangeA
         setAccount(currentAccount);
       })
       .catch(() => setMessage("Could not load the saved desktop settings."));
+    readAvailability();
   }, []);
 
   // Minutes between updates of the tray tasks; zero hides them.
@@ -280,6 +286,7 @@ export function DesktopPreferences({ onChangeAccount, onSignedOut }: { onChangeA
           setShortcuts((current) => ({ ...current, [recording]: saved }));
           setRecording(null);
           setMessage("Global shortcut updated.");
+          readAvailability();
         })
         .catch((error: unknown) => {
           setMessage(typeof error === "string" ? error : "Could not register this shortcut.");
@@ -290,11 +297,30 @@ export function DesktopPreferences({ onChangeAccount, onSignedOut }: { onChangeA
     return () => window.removeEventListener("keydown", handleKeyDown, true);
   }, [recording, saving, modifierHint]);
 
+  const shortcutWarning = (target: ShortcutTarget) => {
+    if (!availability) return null;
+    const flag = target === "quick-add" ? "--quick-add" : target === "new-note" ? "--note" : target === "daily-note" ? "--daily" : null;
+    if (availability.wayland) {
+      return (
+        <p className="shortcut-note" role="note">
+          {flag
+            ? <>Wayland does not let apps grab keys. Bind a key in your compositor to <code>buddy {flag}</code>.</>
+            : "Wayland does not let apps grab keys, so this may not work."}
+        </p>
+      );
+    }
+    if (availability.inactive.includes(target)) {
+      return <p className="shortcut-warning" role="note">The system did not accept this shortcut, so it is not active. Choose another one.</p>;
+    }
+    return null;
+  };
+
   const renderShortcut = (target: ShortcutTarget, title: string, description: string) => (
     <section className="shortcut-setting" aria-labelledby={`${target}-shortcut-title`}>
       <div>
         <h2 id={`${target}-shortcut-title`}>{title}</h2>
         <p>{description}</p>
+        {shortcutWarning(target)}
       </div>
       <div className="shortcut-control">
         <kbd>{recording === target ? "Press a shortcut…" : displayShortcut(shortcuts[target])}</kbd>

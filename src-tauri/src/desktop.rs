@@ -208,6 +208,43 @@ pub fn set_show_main_shortcut(
     )
 }
 
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShortcutAvailability {
+    /// A Wayland session grants no global shortcuts to an app.
+    wayland: bool,
+    /// The shortcuts the system did not accept, by the names Settings uses.
+    inactive: Vec<&'static str>,
+}
+
+/// Which global shortcuts are in force, so that Settings can say when one is not.
+#[tauri::command]
+pub fn shortcut_availability(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, DesktopState>,
+) -> Result<ShortcutAvailability, String> {
+    require_capture_window(&window)?;
+    let inactive = [
+        ("quick-add", current_capture_shortcut(&state)),
+        ("new-note", current_note_shortcut(&state)),
+        ("daily-note", current_daily_shortcut(&state)),
+        ("show-main", current_show_main_shortcut(&state)),
+    ]
+    .into_iter()
+    .filter(|(_, shortcut)| {
+        shortcut
+            .as_ref()
+            .is_some_and(|shortcut| !app.global_shortcut().is_registered(*shortcut))
+    })
+    .map(|(name, _)| name)
+    .collect();
+    Ok(ShortcutAvailability {
+        wayland: crate::help::on_wayland(),
+        inactive,
+    })
+}
+
 #[tauri::command]
 pub fn get_note_shortcut(
     window: WebviewWindow,
@@ -883,8 +920,19 @@ const MODE_TASK: u8 = 1;
 const MODE_NOTE: u8 = 2;
 const MODE_DAILY: u8 = 3;
 
+/// What a command-line argument asks Quick Add to open: a task, a new note, or
+/// the note of the day. Any other argument is ignored.
+pub(crate) fn mode_from_args<S: AsRef<str>>(args: &[S]) -> Option<u8> {
+    args.iter().find_map(|arg| match arg.as_ref() {
+        "--quick-add" => Some(MODE_TASK),
+        "--note" => Some(MODE_NOTE),
+        "--daily" => Some(MODE_DAILY),
+        _ => None,
+    })
+}
+
 /// Opens Quick Add for what the shortcut that was pressed stands for.
-fn show_capture_for(app: &AppHandle, mode: u8) {
+pub(crate) fn show_capture_for(app: &AppHandle, mode: u8) {
     app.state::<DesktopState>()
         .requested_mode
         .store(mode, Ordering::Release);
@@ -1576,6 +1624,19 @@ mod capture_window_tests {
         // An unreadable value falls back.
         let junk = settle_shortcuts([Some("nonsense".into()), None, None, None]);
         assert_eq!(junk[0], default_capture_shortcut_text());
+    }
+
+    #[test]
+    fn reads_what_the_command_line_asks_for() {
+        use super::{mode_from_args, MODE_DAILY, MODE_NOTE, MODE_TASK};
+        assert_eq!(mode_from_args(&["buddy", "--quick-add"]), Some(MODE_TASK));
+        assert_eq!(mode_from_args(&["buddy", "--note"]), Some(MODE_NOTE));
+        assert_eq!(
+            mode_from_args(&["buddy", "--daily", "--note"]),
+            Some(MODE_DAILY)
+        );
+        assert_eq!(mode_from_args(&["buddy"]), None);
+        assert_eq!(mode_from_args(&["buddy", "--other", "note"]), None);
     }
 
     #[test]

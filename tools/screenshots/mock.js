@@ -382,6 +382,7 @@ window.__TAURI_INTERNALS__ = {
       case "get_capture_shortcut": return navigator.platform.includes("Mac") ? "shift+super+Space" : "shift+control+Space";
       case "get_show_main_shortcut": return "alt+super+KeyO";
 case "fit_capture_height": (window.__fits ||= []).push(args.height); return null;
+case "shortcut_availability": return { wayland: location.search.includes("wayland"), inactive: location.search.includes("inactive") ? ["daily-note"] : [] };
       case "get_note_shortcut": return "alt+super+Space";
       case "get_daily_shortcut": return "alt+super+KeyJ";
       case "return_to_planner_window": return false;
