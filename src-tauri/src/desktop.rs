@@ -47,6 +47,12 @@ const CAPTURE_WIDTH: f64 = 880.0;
 // Tall enough for the note editor. The window never resizes; the card animates inside
 // it and the unused area stays transparent.
 const CAPTURE_HEIGHT: f64 = 520.0;
+/// The shortest Quick Add can be: the whole window on macOS and Windows, and
+/// down to its card on Linux, where the window follows what it shows.
+#[cfg(target_os = "linux")]
+const CAPTURE_MIN_HEIGHT: f64 = 96.0;
+#[cfg(not(target_os = "linux"))]
+const CAPTURE_MIN_HEIGHT: f64 = 220.0;
 /// The size of the Planner, settings, and account pages.
 const PAGE_LIMIT: (f64, f64) = (1120.0, 760.0);
 const SERVER_ORIGIN_FILE: &str = "server-origin.txt";
@@ -62,6 +68,8 @@ const CAPTURE_ACTIVATION_SCRIPT: &str =
 pub struct DesktopState {
     server_origin: Mutex<Option<Url>>,
     capture_ready: AtomicBool,
+    /// Linux only: the height Quick Add was last fitted to, so that it opens at that height.
+    capture_height: Mutex<f64>,
     capture_requested: AtomicBool,
     /// Which shortcut asked for Quick Add (`MODE_*`); handed to the page with the
     /// activation, in the same script, so that it cannot go stale.
@@ -90,6 +98,7 @@ impl Default for DesktopState {
         Self {
             server_origin: Mutex::new(None),
             capture_ready: AtomicBool::new(false),
+            capture_height: Mutex::new(CAPTURE_HEIGHT),
             capture_requested: AtomicBool::new(false),
             requested_mode: AtomicU8::new(MODE_NONE),
             settings_from_planner: AtomicBool::new(false),
@@ -795,6 +804,13 @@ fn fit_page(window: &WebviewWindow, page: Page) -> Shift {
         *current = page;
     }
     let (mut width, mut height) = page.size();
+    // Where a compositor draws an outline or a shadow, the window is as tall as what it shows.
+    #[cfg(target_os = "linux")]
+    if page == Page::Capture {
+        if let Ok(fitted) = state.capture_height.lock() {
+            height = *fitted;
+        }
+    }
     let monitor = window
         .current_monitor()
         .ok()
@@ -863,6 +879,27 @@ fn fit_requested(window: &WebviewWindow) {
 pub fn set_capture_page(window: WebviewWindow, page: Page) -> Result<Shift, String> {
     require_capture_window(&window)?;
     Ok(fit_page(&window, page))
+}
+
+/// Linux only: sizes Quick Add to what it shows, so that a compositor's outline
+/// and shadow follow the card and not a window several times taller.
+#[tauri::command]
+pub fn fit_capture_height(
+    window: WebviewWindow,
+    state: State<'_, DesktopState>,
+    height: f64,
+) -> Result<(), String> {
+    require_capture_window(&window)?;
+    if !cfg!(target_os = "linux") || current_page(&state) != Page::Capture || !height.is_finite() {
+        return Ok(());
+    }
+    let height = height.clamp(CAPTURE_MIN_HEIGHT, CAPTURE_HEIGHT).ceil();
+    if let Ok(mut fitted) = state.capture_height.lock() {
+        *fitted = height;
+    }
+    window
+        .set_size(LogicalSize::new(CAPTURE_WIDTH, height))
+        .map_err(|_| "Could not size Quick Add".to_owned())
 }
 
 #[tauri::command]
@@ -940,7 +977,7 @@ pub fn show_capture_window(app: &AppHandle) {
         WebviewWindowBuilder::new(app, CAPTURE_WINDOW, WebviewUrl::App("index.html".into()))
             .title("OpenTodo Quick Add")
             .inner_size(CAPTURE_WIDTH, CAPTURE_HEIGHT)
-            .min_inner_size(680.0, 220.0)
+            .min_inner_size(680.0, CAPTURE_MIN_HEIGHT)
             .max_inner_size(PAGE_LIMIT.0, PAGE_LIMIT.1)
             .resizable(false)
             .maximizable(false)

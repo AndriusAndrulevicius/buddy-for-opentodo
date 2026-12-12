@@ -20,7 +20,7 @@ import { NoteComposer } from "./NoteComposer";
 import { barInset, grow, type Shift, shrink } from "./pageMotion";
 import { Planner } from "./Planner";
 import type { PlannerEntry } from "./shortcuts";
-import { ALT_KEY, MOD_KEY } from "./platform";
+import { ALT_KEY, IS_LINUX, MOD_KEY } from "./platform";
 import { useDictation } from "./useDictation";
 import { withDictation } from "./dictationModel";
 import { createPreviewBudget } from "./previewBudget";
@@ -1123,6 +1123,58 @@ export function QuickAddPalette() {
     if (input && tintText) tintText.style.transform = `translateX(-${input.scrollLeft}px)`;
   }, [line, preview, previewLine]);
 
+  // On Linux the window is as tall as what Quick Add shows, so a compositor's
+  // outline and shadow follow the card. The popups it opens count as shown.
+  const captureRoot = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = captureRoot.current;
+    if (!IS_LINUX || !root || page !== null) return;
+    let last = 0;
+    let sentAt = 0;
+    let smallSince = 0;
+    let timer = 0;
+    const report = () => {
+      timer = 0;
+      const height = Math.ceil(root.scrollHeight);
+      const now = performance.now();
+      if (Math.abs(height - last) < 2) {
+        smallSince = 0;
+        return;
+      }
+      // It grows at once but not more than every 50 ms, so that the card's animation does
+      // not cost a resize per frame, and it shrinks only once the card has stayed small.
+      let wait = 0;
+      if (last !== 0 && height > last) {
+        smallSince = 0;
+        wait = Math.max(0, 50 - (now - sentAt));
+      } else if (last !== 0) {
+        smallSince ||= now;
+        wait = Math.max(0, 200 - (now - smallSince));
+      }
+      if (wait > 0) {
+        timer = window.setTimeout(report, wait);
+        return;
+      }
+      smallSince = 0;
+      last = height;
+      sentAt = now;
+      void invoke("fit_capture_height", { height }).catch(() => undefined);
+    };
+    const schedule = () => {
+      if (!timer) timer = window.setTimeout(report, 0);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(root);
+    const mutations = new MutationObserver(schedule);
+    mutations.observe(root, { childList: true, subtree: true, attributes: true, characterData: true });
+    schedule();
+    return () => {
+      resize.disconnect();
+      mutations.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [page]);
+
   if (page !== null) {
     return (
       <main
@@ -1184,7 +1236,9 @@ export function QuickAddPalette() {
 
   return (
     <main
+      ref={captureRoot}
       className="capture-root"
+      data-fit={IS_LINUX || undefined}
       onMouseDown={(event) => {
         // The window is taller than the card; its empty area counts as outside.
         if (event.target !== event.currentTarget) return;
