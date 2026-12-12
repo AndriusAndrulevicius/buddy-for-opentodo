@@ -17,8 +17,13 @@ use tauri_plugin_updater::UpdaterExt;
 
 use crate::{desktop, tray_panel};
 
-const RELEASES_URL: &str =
-    "https://api.github.com/repos/giba0/buddy-for-opentodo/releases?per_page=5";
+/// The repository's release list at the address it is moving to, then the one it
+/// has now: the old one answers with a redirect after a transfer, which is never
+/// followed here, so a copy that already knows the new address keeps checking.
+const RELEASES_URLS: [&str; 2] = [
+    "https://api.github.com/repos/OpenTodoApp/buddy-for-opentodo/releases?per_page=5",
+    "https://api.github.com/repos/giba0/buddy-for-opentodo/releases?per_page=5",
+];
 /// The page opened for a version. Addresses in the response are never used.
 const RELEASE_PAGE: &str = "https://github.com/giba0/buddy-for-opentodo/releases/tag/v";
 const MAX_RESPONSE_BYTES: usize = 1024 * 1024;
@@ -82,15 +87,23 @@ async fn fetch_newer_release() -> Result<Option<Version>, String> {
         .user_agent("buddy-for-opentodo")
         .build()
         .map_err(unreachable)?;
-    let mut response = client
-        .get(RELEASES_URL)
-        .header(reqwest::header::ACCEPT, "application/vnd.github+json")
-        .send()
-        .await
-        .map_err(unreachable)?;
-    if !response.status().is_success() {
-        return Err("Could not check for a new version".into());
+    let mut answer = None;
+    for url in RELEASES_URLS {
+        let response = client
+            .get(url)
+            .header(reqwest::header::ACCEPT, "application/vnd.github+json")
+            .send()
+            .await;
+        if let Ok(response) = response {
+            if response.status().is_success() {
+                answer = Some(response);
+                break;
+            }
+        }
     }
+    let Some(mut response) = answer else {
+        return Err("Could not check for a new version".into());
+    };
     let mut body = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(unreachable)? {
         if body.len() + chunk.len() > MAX_RESPONSE_BYTES {
