@@ -4,13 +4,17 @@ This changelog records user-visible changes. Releases follow [Semantic Versionin
 
 ## [Unreleased]
 
-### Changed
+## [0.10.2] - 2026-12-12
 
-- Buddy looks for new versions at the address the repository is moving to, `OpenTodoApp/buddy-for-opentodo`, and at the current one if that does not answer yet, so that version checks and **Install and restart** keep working after the move.
+A way to open Quick Add on desktops without global shortcuts, a window that fits it on Linux, and the move to a new repository address prepared.
 
 ### Added
 
 - **A command for Quick Add.** `buddy --quick-add`, `--note`, and `--daily` open Quick Add on a task, a new note, or the note of the day, in the running copy or by starting it. On a Wayland desktop, which grants no global shortcuts, bind a key to one of them in your compositor. ([#224](https://github.com/giba0/buddy-for-opentodo/issues/224))
+
+### Changed
+
+- Buddy looks for new versions at the address the repository is moving to, `OpenTodoApp/buddy-for-opentodo`, and at the current one if that does not answer yet, so that version checks and **Install and restart** keep working after the move.
 
 ### Fixed
 
