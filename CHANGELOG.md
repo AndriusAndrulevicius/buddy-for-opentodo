@@ -4,13 +4,17 @@ This changelog records user-visible changes. Releases follow [Semantic Versionin
 
 ## [Unreleased]
 
+### Changed
+
+- Buddy now lives in the OpenTodoApp organization, at `OpenTodoApp/buddy-for-opentodo`. The website is at `opentodoapp.github.io/buddy-for-opentodo`, and the links in the README, the guide, the issue forms, and the release notes point there. The README and the site describe Buddy as a community app for OpenTodo, hosted in that organization and maintained by @giba0.
+
 ## [0.10.2] - 2026-12-12
 
 A way to open Quick Add on desktops without global shortcuts, a window that fits it on Linux, and the move to a new repository address prepared.
 
 ### Added
 
-- **A command for Quick Add.** `buddy --quick-add`, `--note`, and `--daily` open Quick Add on a task, a new note, or the note of the day, in the running copy or by starting it. On a Wayland desktop, which grants no global shortcuts, bind a key to one of them in your compositor. ([#224](https://github.com/giba0/buddy-for-opentodo/issues/224))
+- **A command for Quick Add.** `buddy --quick-add`, `--note`, and `--daily` open Quick Add on a task, a new note, or the note of the day, in the running copy or by starting it. On a Wayland desktop, which grants no global shortcuts, bind a key to one of them in your compositor. ([#224](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/224))
 
 ### Changed
 
@@ -18,8 +22,8 @@ A way to open Quick Add on desktops without global shortcuts, a window that fits
 
 ### Fixed
 
-- **Shortcuts that are not in force are said in Settings.** When the system does not accept a global shortcut, Settings says so next to it, and on a Wayland desktop, which grants no global shortcuts, it points to the command that opens Quick Add. ([#225](https://github.com/giba0/buddy-for-opentodo/issues/225))
-- **On Linux, Quick Add's window is as tall as what it shows**, instead of a transparent window several times taller than its card, so a compositor's focus outline follows the card. ([#226](https://github.com/giba0/buddy-for-opentodo/issues/226))
+- **Shortcuts that are not in force are said in Settings.** When the system does not accept a global shortcut, Settings says so next to it, and on a Wayland desktop, which grants no global shortcuts, it points to the command that opens Quick Add. ([#225](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/225))
+- **On Linux, Quick Add's window is as tall as what it shows**, instead of a transparent window several times taller than its card, so a compositor's focus outline follows the card. ([#226](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/226))
 
 ## [0.10.1] - 2026-12-11
 
@@ -27,10 +31,10 @@ Fixes found after 0.10.0, one of them reported on Reddit.
 
 ### Fixed
 
-- **Keyboard in the sidebar**: after you Tab to a button in the Planner's sidebar, the arrow keys move to the previous or next one (and sideways among the icons at the foot), instead of moving the list behind it. **Enter** opens the view and hands the arrows back to the list, and **h** returns to the sidebar on the open view. ([#218](https://github.com/giba0/buddy-for-opentodo/issues/218))
-- A stored global shortcut that equals another action's default no longer leaves two actions on one key at startup: the shortcut you stored is kept, and the other action takes a free one, shown in Settings. ([#212](https://github.com/giba0/buddy-for-opentodo/issues/212))
-- A task or page asked for from the tray or Settings while the note of the day is open is no longer lost: an empty line gives way to it, and a line with text stays and says to finish or clear it first. ([#213](https://github.com/giba0/buddy-for-opentodo/issues/213))
-- An entry of the note of the day keeps its blank lines and indentation. ([#214](https://github.com/giba0/buddy-for-opentodo/issues/214))
+- **Keyboard in the sidebar**: after you Tab to a button in the Planner's sidebar, the arrow keys move to the previous or next one (and sideways among the icons at the foot), instead of moving the list behind it. **Enter** opens the view and hands the arrows back to the list, and **h** returns to the sidebar on the open view. ([#218](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/218))
+- A stored global shortcut that equals another action's default no longer leaves two actions on one key at startup: the shortcut you stored is kept, and the other action takes a free one, shown in Settings. ([#212](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/212))
+- A task or page asked for from the tray or Settings while the note of the day is open is no longer lost: an empty line gives way to it, and a line with text stays and says to finish or clear it first. ([#213](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/213))
+- An entry of the note of the day keeps its blank lines and indentation. ([#214](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/214))
 
 ## [0.10.0] - 2026-12-11
 
@@ -40,17 +44,17 @@ The task screen becomes a complete place to work: subtasks, comments with mentio
 
 **On the task screen**
 
-- **Subtasks**: see them with their progress, complete, reopen, open, and add one (**a**). Completing a task completes its open subtasks, as OpenTodo does by default, and **Undo** reopens them. ([#73](https://github.com/giba0/buddy-for-opentodo/issues/73))
-- **Comments**: read the thread, add a comment, reply, and edit or delete your own. ([#74](https://github.com/giba0/buddy-for-opentodo/issues/74))
-- **Mentions** in comments: type **@** and a name to name a member of a shared project, who is told by OpenTodo, and comments show the author's name instead of *A teammate*. ([#106](https://github.com/giba0/buddy-for-opentodo/issues/106))
-- **Reactions** on comments: see who reacted with which of the six reactions, and add or take away yours. ([#105](https://github.com/giba0/buddy-for-opentodo/issues/105))
-- **Reminders**: see them, add one before the due time or the deadline or at a chosen time, change it, and remove it, with Undo. ([#75](https://github.com/giba0/buddy-for-opentodo/issues/75))
+- **Subtasks**: see them with their progress, complete, reopen, open, and add one (**a**). Completing a task completes its open subtasks, as OpenTodo does by default, and **Undo** reopens them. ([#73](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/73))
+- **Comments**: read the thread, add a comment, reply, and edit or delete your own. ([#74](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/74))
+- **Mentions** in comments: type **@** and a name to name a member of a shared project, who is told by OpenTodo, and comments show the author's name instead of *A teammate*. ([#106](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/106))
+- **Reactions** on comments: see who reacted with which of the six reactions, and add or take away yours. ([#105](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/105))
+- **Reminders**: see them, add one before the due time or the deadline or at a chosen time, change it, and remove it, with Undo. ([#75](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/75))
 - **Repeat** (`r`): choose how a task repeats, such as every weekday or every 2 weeks, or write it in words. OpenTodo reads the words into its own rule, and **Stop repeating** ends it.
 - **Assignee** (**⇧ A**): give a task in a shared project to one of its members, or to nobody. Only names are listed, and the row appears only when there is someone to choose.
 - **Start date** (**⇧ S**): choose the day a task becomes relevant, and draw it across the days up to its do date or back to one day.
-- **Time spent**: the time entries of a task with their total, and a way to correct their start, end, and note, or delete one, with **Undo**. ([#110](https://github.com/giba0/buddy-for-opentodo/issues/110))
-- **History** (who changed what and when) and **Activity** (who did what, comments included) of a task, read from OpenTodo only when you open them. ([#82](https://github.com/giba0/buddy-for-opentodo/issues/82))
-- **Delete a task** from the Planner: **⌫** on a list row, or **⌘ ⌫** on the task screen. It goes to the OpenTodo Trash with its subtasks, and **Undo** brings it all back. ([#76](https://github.com/giba0/buddy-for-opentodo/issues/76))
+- **Time spent**: the time entries of a task with their total, and a way to correct their start, end, and note, or delete one, with **Undo**. ([#110](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/110))
+- **History** (who changed what and when) and **Activity** (who did what, comments included) of a task, read from OpenTodo only when you open them. ([#82](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/82))
+- **Delete a task** from the Planner: **⌫** on a list row, or **⌘ ⌫** on the task screen. It goes to the OpenTodo Trash with its subtasks, and **Undo** brings it all back. ([#76](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/76))
 
 **Your own order**
 
@@ -61,11 +65,11 @@ The task screen becomes a complete place to work: subtasks, comments with mentio
 **Around the Planner**
 
 - A **Trash** page (**g x**) lists deleted tasks and notes, restores them, deletes one for good, or empties the Trash, after a question.
-- **Notifications**: a bell at the foot of the sidebar with the unread count, and a list of what OpenTodo tells you (assigned to you, mentioned). Click one to open its task and mark it read. ([#129](https://github.com/giba0/buddy-for-opentodo/issues/129))
+- **Notifications**: a bell at the foot of the sidebar with the unread count, and a list of what OpenTodo tells you (assigned to you, mentioned). Click one to open its task and mark it read. ([#129](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/129))
 - **Activity** of a project (the clock beside its title, or `i`): who did what, comments included, newest first.
-- **History** of a note, at the bottom of the note, read from OpenTodo only when you open it. ([#107](https://github.com/giba0/buddy-for-opentodo/issues/107))
+- **History** of a note, at the bottom of the note, read from OpenTodo only when you open it. ([#107](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/107))
 - **API tokens** in Settings: see what has access to your account and when each token was last used, and revoke the ones you no longer use.
-- **Settings** shows whether your OpenTodo server answers, the version it reports, and its response time, with **Check again**. ([#157](https://github.com/giba0/buddy-for-opentodo/issues/157))
+- **Settings** shows whether your OpenTodo server answers, the version it reports, and its response time, with **Check again**. ([#157](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/157))
 - **Sign out** in Settings removes the account and its token from this computer. Connecting another account now also removes the earlier one's token.
 - **Settings** has a **Buy me a coffee** button that opens the author's page in your browser.
 
@@ -140,7 +144,7 @@ The first version without the `-alpha` suffix. Buddy is still before 1.0.
 ### Added
 
 - A **Habits** screen (**g h**): today's progress, checking in, logging another amount, and correcting the last 14 days.
-- Connect over plain HTTP to a server on your own network (`localhost`, a private address, or a `.local` name), after a warning, as the OpenTodo Android app does. Public addresses still need HTTPS. ([#43](https://github.com/giba0/buddy-for-opentodo/issues/43))
+- Connect over plain HTTP to a server on your own network (`localhost`, a private address, or a `.local` name), after a warning, as the OpenTodo Android app does. Public addresses still need HTTPS. ([#43](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/43))
 - Move a task between the sections of a project or of the Inbox: **⇧ M**, or drag it by its title; **⌘ Z** moves it back. Empty Inbox sections are now listed.
 - Create projects and labels, rename them and change their colour, archive a project, and add or rename sections, from the Planner. Deleting and reordering stay in OpenTodo.
 - **Favourites** in the Planner's sidebar: open a project or a label and press `f`, or choose the star beside its name. They are kept on this computer and are separate from the favourites of the OpenTodo web app.

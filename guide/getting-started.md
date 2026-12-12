@@ -12,7 +12,7 @@ You need:
 
 ## Install
 
-Download a file from the [latest release](https://github.com/giba0/buddy-for-opentodo/releases/latest). Only download from that page.
+Download a file from the [latest release](https://github.com/OpenTodoApp/buddy-for-opentodo/releases/latest). Only download from that page.
 
 ### macOS
 
@@ -22,7 +22,7 @@ Download a file from the [latest release](https://github.com/giba0/buddy-for-ope
 
 #### Why macOS warns, and how to open the app
 
-The builds are signed ad hoc, not with an Apple Developer ID, and they are not notarized (sent to Apple for an automatic malware check). Every file downloaded through a browser is marked as quarantined, and macOS blocks a quarantined app that Apple has not checked. Each new version is a new binary, so expect the warning again after an update. It does not mean the file is damaged, but it does mean macOS cannot vouch for it: download only from the [latest release](https://github.com/giba0/buddy-for-opentodo/releases/latest).
+The builds are signed ad hoc, not with an Apple Developer ID, and they are not notarized (sent to Apple for an automatic malware check). Every file downloaded through a browser is marked as quarantined, and macOS blocks a quarantined app that Apple has not checked. Each new version is a new binary, so expect the warning again after an update. It does not mean the file is damaged, but it does mean macOS cannot vouch for it: download only from the [latest release](https://github.com/OpenTodoApp/buddy-for-opentodo/releases/latest).
 
 Either way opens the app once; macOS then remembers your choice for that version.
 

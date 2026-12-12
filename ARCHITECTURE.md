@@ -83,4 +83,4 @@ Releases also carry the updater's signatures and `latest.json`. macOS is the pri
 
 ## Licensing and branding
 
-Buddy for OpenTodo is an unofficial community project and is not affiliated with or endorsed by OpenTodo or its maintainers. The OpenTodo-derived application icon has its own notice in [`src-tauri/icons/LICENSE-OpenTodo.txt`](src-tauri/icons/LICENSE-OpenTodo.txt). The project's own code and documentation are under the [MIT license](LICENSE), which does not cover those icons.
+Buddy for OpenTodo is a community app for OpenTodo, hosted in the OpenTodoApp organization and maintained by @giba0. The OpenTodo-derived application icon has its own notice in [`src-tauri/icons/LICENSE-OpenTodo.txt`](src-tauri/icons/LICENSE-OpenTodo.txt). The project's own code and documentation are under the [MIT license](LICENSE), which does not cover those icons.

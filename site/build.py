@@ -13,8 +13,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 out = root / "_site"
-SITE = "https://giba0.github.io/buddy-for-opentodo/"
-REPO = "https://github.com/giba0/buddy-for-opentodo"
+SITE = "https://opentodoapp.github.io/buddy-for-opentodo/"
+REPO = "https://github.com/OpenTodoApp/buddy-for-opentodo"
 
 # Guide pages in reading order: (source file, short label for the menu)
 PAGES = [
@@ -237,7 +237,7 @@ def shell(title, desc, body, path, nav, toc="", image="images/today.png"):
   {toc}
 </div>
 <footer class="docfoot">
-  <div class="wrap">Buddy is an unofficial community project, not affiliated with OpenTodo. ·
+  <div class="wrap">Buddy is a community app for OpenTodo, hosted in the OpenTodoApp organization. ·
   <a href="{REPO}/edit/main/guide/{path.replace('.html', '.md') if path != 'index.html' else 'README.md'}">Suggest an edit to this page</a> ·
   <a href="{REPO}/issues/new/choose">Report a problem</a></div>
 </footer>
