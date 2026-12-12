@@ -11,7 +11,7 @@
 
 ## The shortcut does nothing
 
-Another application probably owns it. Pick another in Settings. On Linux with **Wayland**, global shortcuts may not be available to applications at all: use the tray menu, or bind a system shortcut if your desktop allows it, and please [tell us](https://github.com/giba0/buddy-for-opentodo/issues/new/choose) which desktop you use.
+Another application probably owns it. Pick another in Settings. On Linux with **Wayland**, global shortcuts may not be available to applications at all: use the tray menu, or bind a system shortcut if your desktop allows it, and please [tell us](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/new/choose) which desktop you use.
 
 ## I cannot connect
 
@@ -53,4 +53,4 @@ On GNOME you may need an extension for status icons. On Windows look behind the 
 
 ## Report a problem
 
-Press **Report a problem** under **Settings → Help and feedback**, or choose **Report a Problem…** in the tray menu. Your browser opens a GitHub report with the app version and your system already filled in; nothing else is sent, and nothing is sent until you submit it. You can also [open an issue](https://github.com/giba0/buddy-for-opentodo/issues/new/choose) yourself, with your operating system and version, the app version, your desktop environment and X11 or Wayland on Linux, and the steps. **Remove tokens, server addresses, and personal task text** from logs and screenshots.
+Press **Report a problem** under **Settings → Help and feedback**, or choose **Report a Problem…** in the tray menu. Your browser opens a GitHub report with the app version and your system already filled in; nothing else is sent, and nothing is sent until you submit it. You can also [open an issue](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/new/choose) yourself, with your operating system and version, the app version, your desktop environment and X11 or Wayland on Linux, and the steps. **Remove tokens, server addresses, and personal task text** from logs and screenshots.

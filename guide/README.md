@@ -1,6 +1,6 @@
 # User guide
 
-Buddy for OpenTodo is an unofficial companion for [OpenTodo](https://open-todo.app/). It puts capture and daily planning one shortcut away; your full workspace stays in OpenTodo.
+Buddy for OpenTodo is a community companion for [OpenTodo](https://open-todo.app/), hosted in the OpenTodoApp organization and maintained by [@giba0](https://github.com/giba0). It puts capture and daily planning one shortcut away; your full workspace stays in OpenTodo.
 
 <img src="images/quickadd.png" alt="Quick Add with a recognised date, project, label, and priority" width="760">
 

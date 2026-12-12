@@ -7,7 +7,7 @@ use tauri::WebviewWindow;
 
 use crate::desktop;
 
-const REPOSITORY: &str = "https://github.com/giba0/buddy-for-opentodo";
+const REPOSITORY: &str = "https://github.com/OpenTodoApp/buddy-for-opentodo";
 
 #[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(rename_all = "lowercase")]

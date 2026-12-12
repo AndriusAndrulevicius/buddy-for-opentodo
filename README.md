@@ -7,20 +7,20 @@
 **Your keyboard-first desktop companion for OpenTodo.**<br>
 Capture a task from any app, plan your day, and get back to work.
 
-[![CI](https://github.com/giba0/buddy-for-opentodo/actions/workflows/ci.yml/badge.svg)](https://github.com/giba0/buddy-for-opentodo/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/giba0/buddy-for-opentodo?label=release)](https://github.com/giba0/buddy-for-opentodo/releases/latest)
+[![CI](https://github.com/OpenTodoApp/buddy-for-opentodo/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenTodoApp/buddy-for-opentodo/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/OpenTodoApp/buddy-for-opentodo?label=release)](https://github.com/OpenTodoApp/buddy-for-opentodo/releases/latest)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-informational)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/giba0)
 [![Buy me a coffee](https://img.shields.io/badge/buy%20me%20a-coffee-ffdd00)](https://buymeacoffee.com/giba)
 
-[Website](https://giba0.github.io/buddy-for-opentodo/) · [Download](https://github.com/giba0/buddy-for-opentodo/releases/latest) · [User guide](https://giba0.github.io/buddy-for-opentodo/guide/) · [Keyboard](guide/keyboard.md) · [Troubleshooting](guide/troubleshooting.md) · [Discussions](https://github.com/giba0/buddy-for-opentodo/discussions)
+[Website](https://opentodoapp.github.io/buddy-for-opentodo/) · [Download](https://github.com/OpenTodoApp/buddy-for-opentodo/releases/latest) · [User guide](https://opentodoapp.github.io/buddy-for-opentodo/guide/) · [Keyboard](guide/keyboard.md) · [Troubleshooting](guide/troubleshooting.md) · [Discussions](https://github.com/OpenTodoApp/buddy-for-opentodo/discussions)
 
 <img src="guide/images/today.png" alt="The Planner showing overdue and today's tasks with a running timer" width="860">
 
 </div>
 
-> **Unofficial community project.** Buddy is not made, maintained, sponsored, or endorsed by [OpenTodo](https://open-todo.app/) or its maintainers, and is not affiliated with them. We built it because we love OpenTodo.
+> **A community app for OpenTodo**, hosted in the [OpenTodoApp](https://github.com/OpenTodoApp) organization and maintained by [@giba0](https://github.com/giba0). For the full workspace, use the [OpenTodo](https://open-todo.app/) web app. We built Buddy because we love OpenTodo.
 
 ## Why a companion
 
@@ -66,7 +66,7 @@ Capture a task from any app, plan your day, and get back to work.
 
 ## Get started
 
-1. **Download** the installer for your system from the [latest release](https://github.com/giba0/buddy-for-opentodo/releases/latest).
+1. **Download** the installer for your system from the [latest release](https://github.com/OpenTodoApp/buddy-for-opentodo/releases/latest).
 
    | System | File |
    | --- | --- |
@@ -112,7 +112,7 @@ End-to-end encrypted accounts are not supported. Use the OpenTodo PWA for those.
 | Windows | Tested by the project owner |
 | Linux | Built and checked by CI, not yet confirmed on real machines; behaviour may differ between X11 and Wayland |
 
-[Reports from Windows and Linux](https://github.com/giba0/buddy-for-opentodo/issues/new/choose) are especially welcome.
+[Reports from Windows and Linux](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/new/choose) are especially welcome.
 
 ## Roadmap
 
@@ -149,4 +149,4 @@ Built with [Tauri 2](https://tauri.app), Rust, React, and TypeScript. See [Contr
 
 Buddy's own code and documentation are released under the [MIT licence](LICENSE). Drawings use [Excalidraw](https://github.com/excalidraw/excalidraw), under [its MIT licence](licenses/excalidraw.txt).
 
-The application and menu bar icons are modified versions of the OpenTodo mark and are **not** covered by it: they stay under AGPL-3.0, with [their own notice](src-tauri/icons/LICENSE-OpenTodo.txt). Earlier previews (`v0.1.0-alpha.9` and before) bundled the OpenTodo web client; that source, under AGPL-3.0-only with its notices, remains in the [`v0.1.0-alpha.9` tag](https://github.com/giba0/buddy-for-opentodo/tree/v0.1.0-alpha.9). Buddy does not contain it.
+The application and menu bar icons are modified versions of the OpenTodo mark and are **not** covered by it: they stay under AGPL-3.0, with [their own notice](src-tauri/icons/LICENSE-OpenTodo.txt). Earlier previews (`v0.1.0-alpha.9` and before) bundled the OpenTodo web client; that source, under AGPL-3.0-only with its notices, remains in the [`v0.1.0-alpha.9` tag](https://github.com/OpenTodoApp/buddy-for-opentodo/tree/v0.1.0-alpha.9). Buddy does not contain it.

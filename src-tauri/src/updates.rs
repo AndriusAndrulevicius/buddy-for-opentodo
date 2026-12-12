@@ -25,7 +25,7 @@ const RELEASES_URLS: [&str; 2] = [
     "https://api.github.com/repos/giba0/buddy-for-opentodo/releases?per_page=5",
 ];
 /// The page opened for a version. Addresses in the response are never used.
-const RELEASE_PAGE: &str = "https://github.com/giba0/buddy-for-opentodo/releases/tag/v";
+const RELEASE_PAGE: &str = "https://github.com/OpenTodoApp/buddy-for-opentodo/releases/tag/v";
 const MAX_RESPONSE_BYTES: usize = 1024 * 1024;
 const SETTING_FILE: &str = "update-check.txt";
 const FIRST_CHECK_AFTER: Duration = Duration::from_secs(15);

@@ -36,7 +36,7 @@ Upstream API versions are independent of the product version. Document supported
 
 ### Maintainer steps on GitHub
 
-**Create a milestone.** Open [New milestone](https://github.com/giba0/buddy-for-opentodo/milestones/new), write the version in **Title** (`0.11.0`), and choose **Create milestone**. A due date and description are optional.
+**Create a milestone.** Open [New milestone](https://github.com/OpenTodoApp/buddy-for-opentodo/milestones/new), write the version in **Title** (`0.11.0`), and choose **Create milestone**. A due date and description are optional.
 
 **Put a pull request or issue on it.** Open it and choose **Milestone** in the right column.
 
@@ -46,7 +46,7 @@ Upstream API versions are independent of the product version. Document supported
 
 **After merging.** Look at the checks of `main` under **Actions**. If they fail, fix or revert that change before merging anything else.
 
-**Release.** Follow the procedure below, then open [Milestones](https://github.com/giba0/buddy-for-opentodo/milestones), close the released one, and move anything left on it to the next.
+**Release.** Follow the procedure below, then open [Milestones](https://github.com/OpenTodoApp/buddy-for-opentodo/milestones), close the released one, and move anything left on it to the next.
 
 ## Release procedure
 

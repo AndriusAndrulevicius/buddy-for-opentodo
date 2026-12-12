@@ -16,7 +16,7 @@ All authored artifacts, commit messages, PR titles, and descriptions must be in 
 
 ## Issues and the roadmap
 
-Bugs and suggestions arrive through the issue forms; questions belong in [Discussions](https://github.com/giba0/buddy-for-opentodo/discussions). The maintainer reads each issue before it goes anywhere:
+Bugs and suggestions arrive through the issue forms; questions belong in [Discussions](https://github.com/OpenTodoApp/buddy-for-opentodo/discussions). The maintainer reads each issue before it goes anywhere:
 
 | The issue is | What happens |
 | --- | --- |
@@ -41,7 +41,7 @@ A pull request for a roadmap item says `Refs #123`, not `Closes #123`, which wou
 When the version is published, every pull request that delivered a roadmap item is edited to say `Closes #123`, which links it to its issue: the card then shows the merged pull request, and anyone can follow an item from its idea to the code. The pull request is merged by then, so nothing closes by this. Do it through the API, because `gh pr edit` fails on this repository's old project cards:
 
 ```sh
-gh api repos/giba0/buddy-for-opentodo/pulls/123 -X PATCH -f body="$(gh api repos/giba0/buddy-for-opentodo/pulls/123 --jq .body)
+gh api repos/OpenTodoApp/buddy-for-opentodo/pulls/123 -X PATCH -f body="$(gh api repos/OpenTodoApp/buddy-for-opentodo/pulls/123 --jq .body)
 
 Closes #45"
 ```
