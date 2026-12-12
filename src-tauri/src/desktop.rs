@@ -199,6 +199,43 @@ pub fn set_show_main_shortcut(
     )
 }
 
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShortcutAvailability {
+    /// A Wayland session grants no global shortcuts to an app.
+    wayland: bool,
+    /// The shortcuts the system did not accept, by the names Settings uses.
+    inactive: Vec<&'static str>,
+}
+
+/// Which global shortcuts are in force, so that Settings can say when one is not.
+#[tauri::command]
+pub fn shortcut_availability(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, DesktopState>,
+) -> Result<ShortcutAvailability, String> {
+    require_capture_window(&window)?;
+    let inactive = [
+        ("quick-add", current_capture_shortcut(&state)),
+        ("new-note", current_note_shortcut(&state)),
+        ("daily-note", current_daily_shortcut(&state)),
+        ("show-main", current_show_main_shortcut(&state)),
+    ]
+    .into_iter()
+    .filter(|(_, shortcut)| {
+        shortcut
+            .as_ref()
+            .is_some_and(|shortcut| !app.global_shortcut().is_registered(*shortcut))
+    })
+    .map(|(name, _)| name)
+    .collect();
+    Ok(ShortcutAvailability {
+        wayland: crate::help::on_wayland(),
+        inactive,
+    })
+}
+
 #[tauri::command]
 pub fn get_note_shortcut(
     window: WebviewWindow,
