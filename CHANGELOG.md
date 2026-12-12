@@ -4,6 +4,10 @@ This changelog records user-visible changes. Releases follow [Semantic Versionin
 
 ## [Unreleased]
 
+### Fixed
+
+- **On Linux, Quick Add's window is as tall as what it shows**, instead of a transparent window several times taller than its card, so a compositor's focus outline follows the card. ([#226](https://github.com/giba0/buddy-for-opentodo/issues/226))
+
 ## [0.10.1] - 2026-12-11
 
 Fixes found after 0.10.0, one of them reported on Reddit.

@@ -690,6 +690,7 @@ pub fn run() {
             task_view::change_date,
             task_view::reopen_date,
             desktop::set_capture_page,
+            desktop::fit_capture_height,
             desktop::take_requested_page,
             reminders::reminder_data,
             time_format::time_format,
