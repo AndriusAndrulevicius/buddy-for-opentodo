@@ -39,6 +39,11 @@ fn session() -> Option<&'static str> {
     }
 }
 
+/// True in a Wayland session, where an app cannot grab global shortcuts.
+pub(crate) fn on_wayland() -> bool {
+    session() == Some("Wayland")
+}
+
 fn address(topic: Topic, version: &str) -> String {
     match topic {
         Topic::Guide => format!("{REPOSITORY}/blob/main/guide/README.md"),

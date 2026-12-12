@@ -4,6 +4,10 @@ This changelog records user-visible changes. Releases follow [Semantic Versionin
 
 ## [Unreleased]
 
+### Fixed
+
+- **Shortcuts that are not in force are said in Settings.** When the system does not accept a global shortcut, Settings says so next to it, and on a Wayland desktop, which grants no global shortcuts, it points to the command that opens Quick Add. ([#225](https://github.com/giba0/buddy-for-opentodo/issues/225))
+
 ## [0.10.1] - 2026-12-11
 
 Fixes found after 0.10.0, one of them reported on Reddit.
