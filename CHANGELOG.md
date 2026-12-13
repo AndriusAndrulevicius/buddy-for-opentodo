@@ -8,6 +8,10 @@ This changelog records user-visible changes. Releases follow [Semantic Versionin
 
 - **Show in the Dock on macOS.** Choose Menu bar only to hide Buddy's Dock icon, which also takes it out of the app switcher. The menu bar icon and the shortcuts still open Buddy, and the choice is kept on this computer.
 
+### Fixed
+
+- **On Linux, Quick Add's window now shrinks to its card** on openbox, AwesomeWM, and sway, where 0.10.2 left it at its full height. ([#226](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/226), [#80](https://github.com/OpenTodoApp/buddy-for-opentodo/issues/80))
+
 ### Changed
 
 - Buddy now lives in the OpenTodoApp organization, at `OpenTodoApp/buddy-for-opentodo`. The website is at `opentodoapp.github.io/buddy-for-opentodo`, and the links in the README, the guide, the issue forms, and the release notes point there. The README and the site describe Buddy as a community app for OpenTodo, hosted in that organization and maintained by @giba0.
